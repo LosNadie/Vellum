@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vellum - 观看记录管理</title>
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="../icons/icon48.png" alt="Vellum" class="logo" width="36" height="36">
+        </div>
+        <div>
+          <h1 class="brand-title">Vellum</h1>
+          <p class="brand-sub">本地纸感片单 · IndexedDB 无限保存</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <label class="toggle-pill" id="recordPill" title="开启或暂停自动记录">
+          <input type="checkbox" id="recordToggle" checked>
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span id="recordStatusText">记录中</span>
+        </label>
+
+        <button type="button" id="exportJsonBtn" class="glass-btn btn-download">
+          <svg class="icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          <span>导出 JSON</span>
+        </button>
+
+        <button type="button" id="exportCsvBtn" class="glass-btn btn-download">
+          <svg class="icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+          </svg>
+          <span>导出 CSV</span>
+        </button>
+
+        <button type="button" id="importBtn" class="glass-btn btn-upload">
+          <svg class="icon upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          <span>导入备份</span>
+        </button>
+
+        <button type="button" id="settingsBtn" class="glass-btn btn-settings">
+          <svg class="icon gear-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>设置</span>
+        </button>
+
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="统计概览">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">总记录视频</span>
+          <span class="stat-icon-wrap" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polygon points="8 6 19 12 8 18 8 6"></polygon>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statTotalVideos">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">累计观看时长</span>
+          <span class="stat-icon-wrap" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statTotalWatch">0 分钟</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">今日观看</span>
+          <span class="stat-icon-wrap" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+              <path d="M8 2v4M16 2v4M3 10h18"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statTodayCount">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">本地存储占用</span>
+          <span class="stat-icon-wrap" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+              <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statStorage">计算中…</div>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="search-field">
+        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="搜索视频标题、网站或网址…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="清除搜索" title="清除搜索">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <select id="domainSelect" class="glass-select" aria-label="按站点筛选">
+        <option value="">全部站点</option>
+      </select>
+      <select id="dateSelect" class="glass-select" aria-label="按时间筛选">
+        <option value="all">全部时间</option>
+        <option value="today">今天</option>
+        <option value="7d">近 7 天</option>
+        <option value="30d">近 30 天</option>
+      </select>
+      <select id="sortSelect" class="glass-select" aria-label="排序方式">
+        <option value="lastWatchedAt">最近观看</option>
+        <option value="firstWatchedAt">首次观看</option>
+        <option value="watchedSeconds">观看时长</option>
+        <option value="watchCount">观看次数</option>
+      </select>
+
+      <button type="button" id="clearAllBtn" class="glass-btn btn-danger-outline">
+        <svg class="icon trash-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path>
+        </svg>
+        <span>清空全部</span>
+      </button>
+    </section>
+
+    <main class="list-wrap">
+      <div id="historyList" class="history-list"></div>
+      <div id="sentinel" class="sentinel"></div>
+      <button type="button" id="loadMoreBtn" class="glass-btn load-more-btn" hidden>
+        <svg class="icon chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+        <span>加载更多</span>
+      </button>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-orb" aria-hidden="true">
+          <svg class="icon empty-icon" viewBox="0 0 24 24">
+            <polygon points="9 7 18 12 9 17 9 7"></polygon>
+            <circle cx="12" cy="12" r="9.5"></circle>
+          </svg>
+        </div>
+        <p class="empty-title" id="emptyTitle">暂无观看记录</p>
+        <p class="empty-desc" id="emptyDesc">在任意网站播放视频达到设定时长后，记录会自动落纸成档。</p>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog" id="settingsForm" class="dialog-body">
+      <div class="dialog-header">
+        <h2>设置</h2>
+        <button type="button" id="closeSettingsBtn" class="icon-close" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">自动记录视频</div>
+          <div class="setting-desc">关闭后不会记录任何新播放的视频</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="settingsEnabled" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">界面外观</div>
+          <div class="setting-desc">默认跟随系统自动切换浅色纸皮 / 纯黑纸皮</div>
+        </div>
+        <div class="segmented" id="themeSegmented" role="radiogroup" aria-label="界面外观">
+          <span class="seg-indicator" aria-hidden="true"></span>
+          <button type="button" class="seg-btn" data-theme="auto" role="radio" aria-checked="true">跟随</button>
+          <button type="button" class="seg-btn" data-theme="light" role="radio" aria-checked="false">纸皮</button>
+          <button type="button" class="seg-btn" data-theme="dark" role="radio" aria-checked="false">纯黑</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">最短记录时长（秒）</div>
+          <div class="setting-desc">设为 0 则开始播放立即记录（0 到 60 秒）</div>
+        </div>
+        <input type="number" id="settingsMinSeconds" class="number-input" min="0" max="60" value="1">
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-title">站点黑名单</div>
+        <div class="setting-desc">以下域名及其子域名将不会被记录</div>
+        <div class="domain-add-row">
+          <input
+            type="text"
+            id="ignoredDomainInput"
+            class="glass-input-plain"
+            placeholder="例如：example.com"
+            autocomplete="off"
+          >
+          <button type="button" id="addIgnoredDomainBtn" class="glass-btn">添加</button>
+        </div>
+        <ul id="ignoredDomainList" class="ignored-list"></ul>
+      </div>
+
+      <div class="privacy-note">
+        所有观看记录均 100% 存储在你本机浏览器的 IndexedDB 数据库中，已启用 Chrome 的 <code>unlimitedStorage</code> 权限，不会上传到任何服务器。建议定期导出 JSON 备份。
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" id="saveSettingsBtn" class="btn-primary">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="clearDialog" class="dialog dialog-sm">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2>确认清空全部记录？</h2>
+        <button type="button" id="closeClearBtn" class="icon-close" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="confirm-text">此操作将永久删除本地保存的所有视频观看记录且无法恢复。建议先导出 JSON 备份。</p>
+      <div class="dialog-footer">
+        <button type="button" id="cancelClearBtn" class="glass-btn">取消</button>
+        <button type="button" id="confirmClearBtn" class="btn-danger">
+          <svg class="icon trash-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path>
+          </svg>
+          <span>确认清空</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="history.js"></script>
+</body>
+</html>
