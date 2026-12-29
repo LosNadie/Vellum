@@ -17,6 +17,7 @@
       color-scheme: light;
       background-color: #dfd2bc;
       color: #231b13;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -26,7 +27,7 @@
       pointer-events: none;
       background-color: #dfd2bc;
       background-image:
-        radial-gradient(ellipse 92% 88% at 50% 45%, rgba(255, 250, 240, 0.16) 0%, rgba(168, 134, 88, 0.14) 70%, rgba(122, 92, 54, 0.28) 100%),
+        radial-gradient(ellipse 92% 88% at 50% 42%, rgba(255, 250, 240, 0.16) 0%, rgba(168, 134, 88, 0.14) 70%, rgba(122, 92, 54, 0.28) 100%),
         url("./assets/parchment-bg.jpg");
       background-size: cover, cover;
       background-position: center, center;
@@ -40,31 +41,239 @@
       box-shadow: inset 0 0 90px rgba(96, 68, 34, 0.18);
     }
 
-    main {
+    .top-stage {
       position: relative;
       z-index: 1;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: clamp(28px, 5vh, 64px) 16px 0;
     }
 
-    h1 {
-      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif;
-      font-size: clamp(3.5rem, 11vw, 7.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      color: #231b13;
-      user-select: none;
+    #particleCanvas {
+      display: block;
+      width: min(920px, 100%);
+      height: clamp(130px, 22vw, 220px);
+      cursor: default;
+      touch-action: pan-y;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
   </style>
 </head>
 <body>
   <div class="parchment-backdrop" aria-hidden="true"></div>
   <div class="parchment-vignette" aria-hidden="true"></div>
-  <main>
-    <h1>Vellum</h1>
-  </main>
+
+  <header class="top-stage">
+    <h1 class="sr-only">Vellum</h1>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  </header>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const INK_PALETTE = [
+        'rgba(31, 23, 16, 0.94)',
+        'rgba(39, 29, 20, 0.88)',
+        'rgba(58, 43, 29, 0.82)',
+        'rgba(86, 62, 38, 0.72)',
+        'rgba(154, 91, 19, 0.78)',
+      ];
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let rafId = 0;
+      let pointer = { x: -9999, y: -9999, active: false };
+
+      function pickInkColor(seed) {
+        const r = Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1;
+        if (r < 0.48) return INK_PALETTE[0];
+        if (r < 0.74) return INK_PALETTE[1];
+        if (r < 0.88) return INK_PALETTE[2];
+        if (r < 0.95) return INK_PALETTE[3];
+        return INK_PALETTE[4];
+      }
+
+      function buildParticles(scatter) {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(260, Math.round(rect.width));
+        height = Math.max(110, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Render Vellum onto an offscreen canvas to sample ink coordinates
+        const off = document.createElement('canvas');
+        off.width = width;
+        off.height = height;
+        const octx = off.getContext('2d');
+
+        const fontSize = Math.max(66, Math.min(152, Math.round(width * 0.175)));
+        octx.fillStyle = '#000000';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        if ('letterSpacing' in octx) octx.letterSpacing = `${Math.round(fontSize * 0.04)}px`;
+        octx.font = `700 ${fontSize}px "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif`;
+        octx.fillText('Vellum', width / 2, height * 0.52);
+
+        const img = octx.getImageData(0, 0, width, height).data;
+        const step = width < 520 ? 2 : 3;
+        const next = [];
+
+        for (let y = 0; y < height; y += step) {
+          for (let x = 0; x < width; x += step) {
+            const alpha = img[(y * width + x) * 4 + 3];
+            if (alpha > 125) {
+              const seed = x * 31 + y * 17;
+              const jx = ((Math.sin(seed) * 43758.5453) % 1) * 0.55;
+              const jy = ((Math.cos(seed * 1.3) * 43758.5453) % 1) * 0.55;
+              const tx = x + jx;
+              const ty = y + jy;
+              const angle = (seed % 360) * (Math.PI / 180);
+              const spread = scatter && !reducedMotion ? 4 + (seed % 10) : 0;
+
+              next.push({
+                x: tx + Math.cos(angle) * spread,
+                y: ty + Math.sin(angle) * spread,
+                tx,
+                ty,
+                vx: 0,
+                vy: 0,
+                r: (width < 520 ? 0.85 : 1.05) + ((seed % 5) * 0.09),
+                color: pickInkColor(seed),
+                phase: seed * 0.03,
+              });
+            }
+          }
+        }
+
+        particles = next;
+      }
+
+      function renderStatic() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.tx, p.ty, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      let t = 0;
+      function animate() {
+        t += 0.016;
+        ctx.clearRect(0, 0, width, height);
+
+        const repelRadius = width < 480 ? 58 : 84;
+        const repelRadiusSq = repelRadius * repelRadius;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Subtle organic charcoal breathing drift
+          const driftX = Math.sin(t * 1.2 + p.phase) * 0.22;
+          const driftY = Math.cos(t * 1.05 + p.phase) * 0.22;
+
+          // Snappy spring pull back to crisp letterform
+          let ax = (p.tx + driftX - p.x) * 0.14;
+          let ay = (p.ty + driftY - p.y) * 0.14;
+
+          // Pointer brush repel
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 0.1 && distSq < repelRadiusSq) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / repelRadius) * 5.8;
+              ax += (dx / dist) * force;
+              ay += (dy / dist) * force;
+            }
+          }
+
+          p.vx = (p.vx + ax) * 0.78;
+          p.vy = (p.vy + ay) * 0.78;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = clientX - rect.left;
+        pointer.y = clientY - rect.top;
+        pointer.active = true;
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (reducedMotion) return;
+        updatePointer(e.clientX, e.clientY);
+        const radius = width < 480 ? 90 : 130;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.1 && dist < radius) {
+            const push = (1 - dist / radius) * 14;
+            p.vx += (dx / dist) * push;
+            p.vy += (dy / dist) * push;
+          }
+        }
+      });
+
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          buildParticles(false);
+          if (reducedMotion) renderStatic();
+        }, 120);
+      });
+
+      // Init
+      buildParticles(true);
+      if (reducedMotion) {
+        renderStatic();
+      } else {
+        rafId = requestAnimationFrame(animate);
+      }
+    })();
+  </script>
 </body>
 </html>
