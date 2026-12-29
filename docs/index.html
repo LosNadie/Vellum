@@ -17,165 +17,61 @@
       --text-md: 14.5px;
       --text-sm: 12.5px;
 
-      /* Light — Warm Rag Vellum resting on Archival Desk Matte */
-      --desk: #e5dcc9;
-      --desk-glow: rgba(255, 250, 240, 0.55);
-      --bg: #f3ece0;
-      --bg-leaf-r: #eee5d5;
-      --bg-opp: #000000;
-      --accent-opp: #d4a359;
-      --grain-opacity: 0.052;
+      /* Light Only — Authentic Handmade Parchment / Vellum */
+      --desk: #dfd2bc;
+      --bg: rgba(252, 247, 237, 0.74);
+      --bg-leaf-r: rgba(247, 239, 224, 0.78);
+      --seal-under: #9e5f1a;
+      --seal-dot: #faf3e5;
 
-      --spine-shadow-l: rgba(56, 41, 22, 0.11);
-      --spine-shadow-r: rgba(56, 41, 22, 0.06);
-      --spine-line: rgba(96, 76, 52, 0.18);
+      --spine-shadow-l: rgba(74, 52, 26, 0.16);
+      --spine-shadow-r: rgba(74, 52, 26, 0.08);
+      --spine-line: rgba(102, 76, 46, 0.24);
 
-      --border: rgba(112, 92, 66, 0.17);
-      --border-strong: rgba(112, 92, 66, 0.30);
-      --folio-shadow: 0 34px 80px rgba(48, 34, 16, 0.16), 0 8px 20px rgba(48, 34, 16, 0.07), inset 0 1px 0 rgba(255, 253, 248, 0.90);
+      --border: rgba(114, 88, 56, 0.22);
+      --border-strong: rgba(114, 88, 56, 0.36);
+      --folio-shadow:
+        0 32px 76px rgba(58, 39, 18, 0.19),
+        0 8px 20px rgba(58, 39, 18, 0.09),
+        0 1px 0 rgba(255, 252, 245, 0.85) inset,
+        0 -2px 0 rgba(122, 92, 56, 0.14) inset;
 
-      --ink: #1b1713;
-      --ink-muted: #5c5347;
-      --ink-faint: #84796a;
+      --ink: #231b13;
+      --ink-muted: #5f5242;
+      --ink-faint: #867663;
 
-      --accent: #9a5b13;
-      --accent-2: #b9701d;
+      --accent: #955412;
+      --accent-2: #b66c1d;
       --accent-on: #fffbf4;
-      --accent-soft: rgba(154, 91, 19, 0.11);
-      --accent-ring: rgba(154, 91, 19, 0.28);
+      --accent-soft: rgba(149, 84, 18, 0.11);
+      --accent-ring: rgba(149, 84, 18, 0.26);
 
       --danger: #9e2f26;
-      --danger-soft: rgba(158, 47, 38, 0.11);
-      --danger-border: rgba(158, 47, 38, 0.32);
+      --danger-soft: rgba(158, 47, 38, 0.10);
+      --danger-border: rgba(158, 47, 38, 0.34);
 
-      --slip-bg: #faf6ee;
-      --slip-border: rgba(112, 92, 66, 0.20);
-      --slip-shadow: 0 3px 10px rgba(48, 34, 16, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --ghost-shadow: 0 22px 44px rgba(48, 34, 16, 0.22);
+      --slip-bg: rgba(255, 252, 244, 0.84);
+      --slip-border: rgba(118, 92, 60, 0.24);
+      --slip-shadow: 0 3px 10px rgba(58, 39, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --ghost-shadow: 0 22px 44px rgba(58, 39, 18, 0.24);
 
       --plate-bg: #fffdf8;
-      --plate-border: rgba(112, 92, 66, 0.20);
+      --plate-border: rgba(114, 88, 56, 0.22);
       --plate-ink: #241f19;
 
-      --input-bg: rgba(255, 253, 248, 0.62);
-      --input-focus: rgba(255, 253, 248, 0.95);
-      --track: rgba(96, 79, 58, 0.16);
-      --drop-bg: rgba(154, 91, 19, 0.08);
-      --drop-border: rgba(154, 91, 19, 0.55);
+      --input-bg: rgba(255, 252, 244, 0.68);
+      --input-focus: rgba(255, 253, 248, 0.96);
+      --track: rgba(102, 79, 52, 0.18);
+      --drop-bg: rgba(149, 84, 18, 0.09);
+      --drop-border: rgba(149, 84, 18, 0.56);
 
       --dogear-size: 56px;
-      --dogear-flap-a: #e7ddca;
-      --dogear-flap-b: #d4c5aa;
-      --dogear-shadow: rgba(42, 30, 14, 0.26);
+      --dogear-flap-a: #efe5d1;
+      --dogear-flap-b: #d9c8ac;
+      --dogear-shadow: rgba(54, 36, 16, 0.28);
 
       --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", Georgia, serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --desk: #000000;
-        --desk-glow: rgba(212, 163, 89, 0.045);
-        --bg: #0c0c0b;
-        --bg-leaf-r: #080807;
-        --bg-opp: #f3ece0;
-        --accent-opp: #9a5b13;
-        --grain-opacity: 0.068;
-
-        --spine-shadow-l: rgba(0, 0, 0, 0.72);
-        --spine-shadow-r: rgba(0, 0, 0, 0.55);
-        --spine-line: rgba(245, 238, 226, 0.10);
-
-        --border: rgba(245, 238, 226, 0.11);
-        --border-strong: rgba(245, 238, 226, 0.22);
-        --folio-shadow: 0 38px 96px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(245, 238, 226, 0.08), inset 0 1px 0 rgba(255, 250, 240, 0.07);
-
-        --ink: #f3ede2;
-        --ink-muted: #a69e92;
-        --ink-faint: #756d62;
-
-        --accent: #d4a359;
-        --accent-2: #e5be7e;
-        --accent-on: #14110d;
-        --accent-soft: rgba(212, 163, 89, 0.16);
-        --accent-ring: rgba(212, 163, 89, 0.34);
-
-        --danger: #e27469;
-        --danger-soft: rgba(226, 116, 105, 0.16);
-        --danger-border: rgba(226, 116, 105, 0.38);
-
-        --slip-bg: #151412;
-        --slip-border: rgba(245, 238, 226, 0.12);
-        --slip-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 250, 240, 0.06);
-        --ghost-shadow: 0 26px 52px rgba(0, 0, 0, 0.92);
-
-        --plate-bg: rgba(247, 242, 232, 0.95);
-        --plate-border: rgba(245, 238, 226, 0.22);
-        --plate-ink: #1a1612;
-
-        --input-bg: rgba(255, 250, 240, 0.045);
-        --input-focus: rgba(255, 250, 240, 0.08);
-        --track: rgba(245, 238, 226, 0.14);
-        --drop-bg: rgba(212, 163, 89, 0.09);
-        --drop-border: rgba(212, 163, 89, 0.62);
-
-        --dogear-flap-a: #2c2823;
-        --dogear-flap-b: #171512;
-        --dogear-shadow: rgba(0, 0, 0, 0.85);
-      }
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --desk: #000000;
-      --desk-glow: rgba(212, 163, 89, 0.045);
-      --bg: #0c0c0b;
-      --bg-leaf-r: #080807;
-      --bg-opp: #f3ece0;
-      --accent-opp: #9a5b13;
-      --grain-opacity: 0.068;
-
-      --spine-shadow-l: rgba(0, 0, 0, 0.72);
-      --spine-shadow-r: rgba(0, 0, 0, 0.55);
-      --spine-line: rgba(245, 238, 226, 0.10);
-
-      --border: rgba(245, 238, 226, 0.11);
-      --border-strong: rgba(245, 238, 226, 0.22);
-      --folio-shadow: 0 38px 96px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(245, 238, 226, 0.08), inset 0 1px 0 rgba(255, 250, 240, 0.07);
-
-      --ink: #f3ede2;
-      --ink-muted: #a69e92;
-      --ink-faint: #756d62;
-
-      --accent: #d4a359;
-      --accent-2: #e5be7e;
-      --accent-on: #14110d;
-      --accent-soft: rgba(212, 163, 89, 0.16);
-      --accent-ring: rgba(212, 163, 89, 0.34);
-
-      --danger: #e27469;
-      --danger-soft: rgba(226, 116, 105, 0.16);
-      --danger-border: rgba(226, 116, 105, 0.38);
-
-      --slip-bg: #151412;
-      --slip-border: rgba(245, 238, 226, 0.12);
-      --slip-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 250, 240, 0.06);
-      --ghost-shadow: 0 26px 52px rgba(0, 0, 0, 0.92);
-
-      --plate-bg: rgba(247, 242, 232, 0.95);
-      --plate-border: rgba(245, 238, 226, 0.22);
-      --plate-ink: #1a1612;
-
-      --input-bg: rgba(255, 250, 240, 0.045);
-      --input-focus: rgba(255, 250, 240, 0.08);
-      --track: rgba(245, 238, 226, 0.14);
-      --drop-bg: rgba(212, 163, 89, 0.09);
-      --drop-border: rgba(212, 163, 89, 0.62);
-
-      --dogear-flap-a: #2c2823;
-      --dogear-flap-b: #171512;
-      --dogear-shadow: rgba(0, 0, 0, 0.85);
     }
 
     *, *::before, *::after {
@@ -197,31 +93,34 @@
 
     body {
       min-height: 100vh;
-      background: var(--desk);
+      background-color: var(--desk);
       color: var(--ink);
       overflow-x: hidden;
-      transition: background-color 0.36s var(--ease-out), color 0.3s var(--ease-out);
     }
 
-    .desk-ambient {
+    .parchment-backdrop {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background: radial-gradient(920px circle at 24% 8%, var(--desk-glow), transparent 68%);
+      background-color: var(--desk);
+      background-image:
+        radial-gradient(ellipse 92% 88% at 50% 42%, rgba(255, 250, 240, 0.16) 0%, rgba(168, 134, 88, 0.14) 70%, rgba(122, 92, 54, 0.28) 100%),
+        url("./assets/parchment-bg.jpg");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
     }
 
-    .paper-grain {
+    .parchment-vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-repeat: repeat;
+      box-shadow: inset 0 0 90px rgba(96, 68, 34, 0.18);
     }
 
-    /* Peelable Top-Right Paper Dog-Ear */
+    /* Peelable Top-Right Parchment Dog-Ear (reveals warm wax-seal Edge install cue) */
     .dogear-toggle {
       position: fixed;
       top: 0;
@@ -234,49 +133,51 @@
       z-index: 60;
       padding: 0;
       outline: none;
+      text-decoration: none;
+      display: block;
       transition: width 0.34s var(--ease-spring), height 0.34s var(--ease-spring);
     }
 
     .dogear-toggle:hover,
     .dogear-toggle:focus-visible {
-      width: calc(var(--dogear-size) + 20px);
-      height: calc(var(--dogear-size) + 20px);
+      width: calc(var(--dogear-size) + 22px);
+      height: calc(var(--dogear-size) + 22px);
     }
 
     .dogear-toggle:active {
-      width: calc(var(--dogear-size) + 26px);
-      height: calc(var(--dogear-size) + 26px);
+      width: calc(var(--dogear-size) + 28px);
+      height: calc(var(--dogear-size) + 28px);
     }
 
     .dogear-under {
       position: absolute;
       inset: 0;
-      background: var(--bg-opp);
+      background: linear-gradient(135deg, #b86f21 0%, var(--seal-under) 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%);
-      transition: background-color 0.3s var(--ease-out);
     }
 
     .dogear-under::after {
-      content: "";
+      content: "↗";
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent-opp);
+      top: 9px;
+      right: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--seal-dot);
       opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.22s var(--ease-out), transform 0.3s var(--ease-spring);
+      transform: translate(-3px, 3px);
+      transition: opacity 0.22s var(--ease-out), transform 0.28s var(--ease-spring);
     }
 
     .dogear-flap {
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, var(--dogear-flap-a) 0%, var(--dogear-flap-b) 100%);
+      background:
+        linear-gradient(225deg, rgba(246, 237, 220, 0.88) 0%, rgba(215, 196, 166, 0.94) 100%),
+        url("./assets/parchment-bg.jpg") center / 320px;
       clip-path: polygon(0 0, 100% 100%, 0 100%);
       filter: drop-shadow(-4px 6px 10px var(--dogear-shadow));
-      transition: background 0.3s var(--ease-out);
     }
 
     .dogear-hint {
@@ -285,6 +186,7 @@
       right: calc(var(--dogear-size) + 28px);
       z-index: 59;
       font-size: var(--text-sm);
+      font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
       opacity: 0;
@@ -296,29 +198,13 @@
     .dogear-toggle:hover .dogear-under::after,
     .dogear-toggle:focus-visible .dogear-under::after {
       opacity: 1;
-      transform: scale(1);
+      transform: translate(0, 0);
     }
 
     .dogear-toggle:hover ~ .dogear-hint,
     .dogear-toggle:focus-visible ~ .dogear-hint {
       opacity: 1;
       transform: translateX(0);
-    }
-
-    .page-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 55;
-      pointer-events: none;
-      opacity: 0;
-      background: var(--bg-opp);
-      clip-path: circle(0% at 100% 0%);
-      transition: clip-path 0.52s var(--ease-out), opacity 0.42s var(--ease-out);
-    }
-
-    .page-veil.is-sweeping {
-      opacity: 0.16;
-      clip-path: circle(150% at 100% 0%);
     }
 
     /* Desk Layout — Opens straight into the Physical Vellum Folio */
@@ -393,18 +279,24 @@
       color: var(--ink);
     }
 
-    /* THE PHYSICAL OBJECT: Open Two-Leaf Vellum Folio */
+    /* THE PHYSICAL OBJECT: Open Two-Leaf Parchment Folio */
     .folio {
       position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-      border-radius: 18px;
-      background: var(--bg);
+      border-radius: 14px;
+      background-color: #f6eedf;
+      background-image:
+        linear-gradient(180deg, rgba(254, 250, 241, 0.72), rgba(244, 234, 215, 0.78)),
+        url("./assets/parchment-bg.jpg");
+      background-size: cover, cover;
+      background-position: center, center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       box-shadow: var(--folio-shadow);
       overflow: hidden;
       min-height: 560px;
-      transition: background-color 0.36s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.36s var(--ease-out);
     }
 
     /* Subtle binder spine crease down the center */
@@ -414,9 +306,9 @@
       top: 0;
       bottom: 0;
       left: 51.45%;
-      width: 28px;
+      width: 34px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent 0%, var(--spine-shadow-l) 46%, var(--spine-line) 50%, var(--spine-shadow-r) 56%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, var(--spine-shadow-l) 45%, var(--spine-line) 50%, var(--spine-shadow-r) 57%, transparent 100%);
       pointer-events: none;
       z-index: 4;
     }
@@ -428,8 +320,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      background: var(--bg);
-      transition: background-color 0.36s var(--ease-out);
+      background: rgba(254, 250, 242, 0.34);
     }
 
     .leaf-right {
@@ -439,9 +330,11 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      background: var(--bg-leaf-r);
+      background:
+        repeating-linear-gradient(180deg, transparent 0px, transparent 35px, rgba(124, 96, 62, 0.055) 35px, rgba(124, 96, 62, 0.055) 36px),
+        rgba(242, 232, 212, 0.36);
       border-left: 1px solid var(--border);
-      transition: background-color 0.36s var(--ease-out), border-color 0.3s var(--ease-out);
+      transition: box-shadow 0.2s var(--ease-out);
     }
 
     .leaf-right.is-drop-active {
@@ -1305,16 +1198,22 @@
   </style>
 </head>
 <body>
-  <div class="desk-ambient" aria-hidden="true"></div>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
+  <div class="parchment-backdrop" aria-hidden="true"></div>
+  <div class="parchment-vignette" aria-hidden="true"></div>
 
-  <!-- Physical Dog-Ear Corner: Peel to toggle Warm Vellum / Pure Black Paper -->
-  <button type="button" class="dogear-toggle" id="dogearToggle" aria-label="轻揭纸角，翻换浅色纸皮与纯黑纸皮" title="轻揭纸角，翻换日夜纸皮">
+  <!-- Physical Parchment Dog-Ear Corner: Peel & click to install from Edge Store -->
+  <a
+    href="https://microsoftedge.microsoft.com/addons/detail/vellum-%E8%BD%BB%E9%87%8F%E8%A7%86%E9%A2%91%E8%A7%82%E7%9C%8B%E8%AE%B0%E5%BD%95%E5%99%A8/kbbmdoiebkabpbnpgdnjjjbcdfgfbbei"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="dogear-toggle"
+    aria-label="轻揭纸角，前往 Edge 扩展商店安装 Vellum"
+    title="前往 Microsoft Edge 扩展商店安装"
+  >
     <span class="dogear-under" aria-hidden="true"></span>
     <span class="dogear-flap" aria-hidden="true"></span>
-  </button>
-  <span class="dogear-hint" id="dogearHint" aria-hidden="true">轻揭翻至纯黑纸皮</span>
+  </a>
+  <span class="dogear-hint" aria-hidden="true">前往 Edge 商店安装</span>
 
   <main class="stage-shell">
     <div class="folio-topbar">
@@ -1393,7 +1292,7 @@
             type="text"
             id="cmdInput"
             class="cmd-input"
-            placeholder="搜索，或输入片名、网址、/dark、/export 回车…"
+            placeholder="搜索，或输入片名、网址、/export、/reset 回车…"
             autocomplete="off"
             spellcheck="false"
             aria-label="搜索片单或输入指令"
@@ -1401,9 +1300,9 @@
         </div>
 
         <div class="quick-cmds" aria-label="快捷指令">
-          <button type="button" class="quick-cmd-btn" data-cmd="/dark">/dark</button>
-          <button type="button" class="quick-cmd-btn" data-cmd="/light">/light</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="/demo">/demo</button>
           <button type="button" class="quick-cmd-btn" data-cmd="/export">/export</button>
+          <button type="button" class="quick-cmd-btn" data-cmd="/reset">/reset</button>
           <button type="button" class="quick-cmd-btn" data-cmd="/clear">/clear</button>
         </div>
 
@@ -1475,7 +1374,6 @@
 
   <script>
     (() => {
-      const THEME_KEY = 'vellum_folio_theme';
       const LEDGER_KEY = 'vellum_folio_ledger_v1';
       const IGNORE_KEY = 'vellum_folio_ignored_v1';
 
@@ -1518,10 +1416,6 @@
         lastWatchedAt: Date.now() - 180000,
       };
 
-      const dogearToggle = document.getElementById('dogearToggle');
-      const dogearHint = document.getElementById('dogearHint');
-      const pageVeil = document.getElementById('pageVeil');
-
       const activeDomainEl = document.getElementById('activeDomain');
       const ignoreToggle = document.getElementById('ignoreToggle');
       const ignoreLabel = document.getElementById('ignoreLabel');
@@ -1553,50 +1447,6 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2000);
       }
-
-      // --- Theme / Dog-Ear ---
-      function isDarkNow() {
-        const exp = document.documentElement.dataset.theme;
-        if (exp === 'dark') return true;
-        if (exp === 'light') return false;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
-
-      function syncDogearHint() {
-        dogearHint.textContent = isDarkNow() ? '轻揭翻回浅色纸皮' : '轻揭翻至纯黑纸皮';
-      }
-
-      function setTheme(mode, animate = true) {
-        const target = mode === 'dark' ? 'dark' : 'light';
-        const apply = () => {
-          document.documentElement.dataset.theme = target;
-          try { localStorage.setItem(THEME_KEY, target); } catch {}
-          syncDogearHint();
-          drawFrame(currentReelIndex, animPhase);
-        };
-        if (!animate) { apply(); return; }
-        pageVeil.classList.remove('is-sweeping');
-        void pageVeil.offsetWidth;
-        pageVeil.classList.add('is-sweeping');
-        setTimeout(apply, 110);
-        setTimeout(() => pageVeil.classList.remove('is-sweeping'), 540);
-      }
-
-      function initTheme() {
-        const qp = new URLSearchParams(location.search).get('theme');
-        if (qp === 'dark' || qp === 'light') {
-          document.documentElement.dataset.theme = qp;
-          syncDogearHint();
-          return;
-        }
-        try {
-          const saved = localStorage.getItem(THEME_KEY);
-          if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-        } catch {}
-        syncDogearHint();
-      }
-
-      dogearToggle.addEventListener('click', () => setTheme(isDarkNow() ? 'light' : 'dark', true));
 
       // --- Storage ---
       function loadJson(key, fallback) {
@@ -1870,16 +1720,19 @@
         if (!text) return;
         const lower = text.toLowerCase();
 
-        if (lower === '/dark') {
-          setTheme('dark', true);
-          cmdInput.value = ''; filterQuery = ''; renderLedger();
-          showToast('已翻至纯黑纸皮');
-          return;
-        }
-        if (lower === '/light') {
-          setTheme('light', true);
-          cmdInput.value = ''; filterQuery = ''; renderLedger();
-          showToast('已翻至浅色纸皮');
+        if (lower === '/demo') {
+          const r = REELS[currentReelIndex];
+          upsertEntry({
+            id: r.id,
+            domain: r.domain,
+            title: r.title,
+            iconType: r.iconType,
+            duration: r.duration,
+            position: Math.max(12, Math.round(playPosSec)),
+            deltaSeconds: 12,
+          }, false);
+          cmdInput.value = ''; filterQuery = ''; renderLedger(r.id);
+          showToast(`已将「${r.domain}」写入账本`);
           return;
         }
         if (lower === '/export') {
@@ -2304,7 +2157,6 @@
       }
 
       // --- Init ---
-      initTheme();
       activeDomainEl.textContent = REELS[0].domain;
       syncIgnoreUi();
       renderSlips();
